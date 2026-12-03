@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#102532" />
+    <title>Ship Tycoon</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Ship Tycoon home">
+          <span class="brand-mark" aria-hidden="true">ST</span>
+          <span>SHIP<span class="brand-light">YARD</span></span>
+        </a>
+        <div class="topbar-actions">
+          <div class="topbar-label"><span class="status-dot"></span> HARBOR IS OPEN</div>
+          <button class="owner-button" id="owner-open" type="button">Owner panel</button>
+        </div>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">YOUR FLEET STARTS HERE</p>
+        <h1>Make waves.<br /><span>Build an empire.</span></h1>
+        <p class="intro-copy">Build a fleet, brave the open sea, and bring home a fortune.</p>
+      </section>
+
+      <section class="dashboard" aria-label="Shipyard dashboard">
+        <div class="main-column">
+          <article class="card ship-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">SELECTED VESSEL</p>
+                <h2 id="ship-name">The Sea Finch</h2>
+              </div>
+              <span class="ship-badge" id="ship-status">IN SERVICE</span>
+            </div>
+
+            <div class="ship-art" aria-label="Illustration of a ship at sea" role="img">
+              <div class="sun"></div>
+              <div class="cloud cloud-one"></div>
+              <div class="cloud cloud-two"></div>
+              <div class="far-wave"></div>
+              <div class="ship">
+                <div class="sail sail-back"></div>
+                <div class="sail sail-front"></div>
+                <div class="mast"></div>
+                <div class="hull"></div>
+              </div>
+              <div class="wave wave-one"></div>
+              <div class="wave wave-two"></div>
+              <div class="wave wave-three"></div>
+            </div>
+
+            <div class="ship-stats" aria-label="Ship statistics">
+              <div class="stat">
+                <span class="stat-icon" aria-hidden="true">⬡</span>
+                <span class="stat-label">HULL</span>
+                <strong id="hull-level">Lv. 1</strong>
+              </div>
+              <div class="stat">
+                <span class="stat-icon" aria-hidden="true">➤</span>
+                <span class="stat-label">ENGINE</span>
+                <strong id="engine-level">Lv. 1</strong>
+              </div>
+              <div class="stat">
+                <span class="stat-icon" aria-hidden="true">▤</span>
+                <span class="stat-label">CARGO</span>
+                <strong id="cargo-level">Lv. 1</strong>
+              </div>
+            </div>
+
+            <div class="fleet-section">
+              <div class="fleet-heading">
+                <h3>Your fleet</h3>
+                <span id="fleet-count">1 ship</span>
+              </div>
+              <div class="fleet-list" id="fleet-list" aria-label="Your ships"></div>
+              <button class="build-ship-button" id="build-ship" type="button">Build a ship · ◉ 300</button>
+            </div>
+          </article>
+
+          <article class="card voyage-card">
+            <div class="voyage-copy">
+              <div>
+                <p class="eyebrow">THE OPEN SEA</p>
+                <h2>Ready to sail?</h2>
+                <p>Every voyage brings a new opportunity. Choose a vessel from your fleet to sail and earn.</p>
+              </div>
+              <button class="sail-button" id="sail-button" type="button">
+                <span aria-hidden="true">➜</span> Set sail
+              </button>
+            </div>
+            <div class="voyage-footer">
+              <span><span class="mini-icon" aria-hidden="true">◷</span> INSTANT VOYAGE</span>
+              <span>EVENTS AWAIT OUT THERE</span>
+            </div>
+          </article>
+
+          <article class="card calendar-card">
+            <div class="calendar-heading">
+              <div>
+                <p class="eyebrow">THE ADVENT CALENDAR</p>
+                <h2>Holiday gifts</h2>
+                <p>Open today's gift—or catch up on earlier December gifts. Each day can be claimed once.</p>
+              </div>
+              <div class="calendar-date">
+                <span>LOCAL DATE</span>
+                <strong id="current-date-label">Loading date…</strong>
+              </div>
+            </div>
+            <div class="countdown-line">
+              <span aria-hidden="true">✦</span>
+              <span id="xmas-countdown-timer">Counting down to Christmas…</span>
+            </div>
+            <div class="advent-grid" id="advent-grid" aria-label="Christmas advent calendar"></div>
+            <p class="calendar-message" id="calendar-message" aria-live="polite"></p>
+          </article>
+        </div>
+
+        <aside class="side-column">
+          <article class="card treasury-card">
+            <p class="eyebrow">TREASURY</p>
+            <div class="coin-total"><span aria-hidden="true">◉</span><strong id="cash-total">250</strong></div>
+            <div class="treasury-footer">
+              <span>VOYAGES COMPLETED</span>
+              <strong id="voyage-count">0</strong>
+              <span>FLEET SIZE</span>
+              <strong id="fleet-size">1</strong>
+            </div>
+          </article>
+
+          <article class="card upgrades-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">THE SHIPYARD</p>
+                <h2>Upgrade ship</h2>
+              </div>
+              <span class="wrench-icon" aria-hidden="true">✳</span>
+            </div>
+            <p class="section-copy">Invest in your ship to earn more on every trip.</p>
+            <div class="upgrade-list" id="upgrade-list">
+              <button class="upgrade-row" type="button" data-upgrade="hull">
+                <span class="upgrade-icon hull-icon" aria-hidden="true">⬡</span>
+                <span class="upgrade-info"><strong>Reinforce hull</strong><small>Stronger on the open sea</small></span>
+                <span class="upgrade-price" id="hull-price">◉ 120</span>
+                <span class="upgrade-chevron" aria-hidden="true">›</span>
+              </button>
+              <button class="upgrade-row" type="button" data-upgrade="engine">
+                <span class="upgrade-icon engine-icon" aria-hidden="true">➤</span>
+                <span class="upgrade-info"><strong>Boost engine</strong><small>Reach better trade routes</small></span>
+                <span class="upgrade-price" id="engine-price">◉ 100</span>
+                <span class="upgrade-chevron" aria-hidden="true">›</span>
+              </button>
+              <button class="upgrade-row" type="button" data-upgrade="cargo">
+                <span class="upgrade-icon cargo-icon" aria-hidden="true">▤</span>
+                <span class="upgrade-info"><strong>Expand cargo</strong><small>Bring back a bigger haul</small></span>
+                <span class="upgrade-price" id="cargo-price">◉ 90</span>
+                <span class="upgrade-chevron" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="card log-card">
+            <div class="log-heading">
+              <h2>Captain's log</h2>
+              <span class="live-label"><span class="status-dot"></span> LIVE</span>
+            </div>
+            <p class="log-message" id="log-message" aria-live="polite">Your ship is ready. Set sail to begin your first voyage.</p>
+            <div class="log-history" id="log-history" aria-label="Recent voyage events"></div>
+          </article>
+        </aside>
+      </section>
+
+      <footer class="page-footer">
+        <span>SHIPYARD TYCOON <span aria-hidden="true">·</span> BUILT ONE VOYAGE AT A TIME</span>
+        <span id="save-status" aria-live="polite">PROGRESS SAVES AUTOMATICALLY</span>
+      </footer>
+    </main>
+
+    <dialog class="admin-dialog" id="admin-dialog" aria-labelledby="admin-title">
+      <div class="admin-shell">
+        <header class="admin-header">
+          <div>
+            <p class="eyebrow">SHIPYARD MANAGEMENT</p>
+            <h2 id="admin-title">Owner panel</h2>
+          </div>
+          <button class="dialog-close" id="admin-close" type="button" aria-label="Close owner panel">×</button>
+        </header>
+
+        <p class="security-note">
+          This local prototype stores access details in this browser. It is only a casual lock:
+          someone using this device can bypass it. Do not use a password you use elsewhere.
+        </p>
+
+        <section id="owner-setup" hidden>
+          <h3>Create the owner account</h3>
+          <p class="admin-copy">This account is saved only in this browser profile.</p>
+          <form class="admin-form" id="owner-setup-form">
+            <label>Owner name
+              <input id="setup-name" name="name" type="text" minlength="3" maxlength="24" autocomplete="username" required />
+            </label>
+            <label>Passphrase (10 characters minimum)
+              <input id="setup-password" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required />
+            </label>
+            <label>Confirm passphrase
+              <input id="setup-confirm" name="confirm" type="password" minlength="10" maxlength="128" autocomplete="new-password" required />
+            </label>
+            <button class="admin-primary" type="submit">Create owner account</button>
+          </form>
+        </section>
+
+        <section id="owner-login" hidden>
+          <h3>Owner sign in</h3>
+          <p class="admin-copy">Sign in to manage this game's local save.</p>
+          <form class="admin-form" id="owner-login-form">
+            <label>Owner name
+              <input id="login-name" name="name" type="text" autocomplete="username" required />
+            </label>
+            <label>Passphrase
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+            </label>
+            <button class="admin-primary" type="submit">Sign in</button>
+          </form>
+        </section>
+
+        <section id="owner-controls" hidden>
+          <div class="admin-section-heading">
+            <div>
+              <h3>Game controls</h3>
+              <p class="admin-copy">Ship levels apply to the currently selected vessel.</p>
+            </div>
+            <button class="admin-secondary" id="owner-logout" type="button">Lock panel</button>
+          </div>
+
+          <form class="admin-form economy-form" id="economy-form">
+            <label>Coins
+              <input id="admin-cash" type="number" min="0" max="999999999" step="1" required />
+            </label>
+            <label>Hull level
+              <input id="admin-hull" type="number" min="1" max="99" step="1" required />
+            </label>
+            <label>Engine level
+              <input id="admin-engine" type="number" min="1" max="99" step="1" required />
+            </label>
+            <label>Cargo level
+              <input id="admin-cargo" type="number" min="1" max="99" step="1" required />
+            </label>
+            <button class="admin-primary" type="submit">Save game values</button>
+          </form>
+
+          <div class="admin-subsection">
+            <h3>Christmas calendar event</h3>
+            <p class="admin-copy">The Christmas festival can appear during voyages on this date.</p>
+            <form class="admin-form inline-form" id="christmas-form">
+              <label>Festival date
+                <input id="christmas-date" type="date" required />
+              </label>
+              <button class="admin-secondary" type="submit">Save date</button>
+            </form>
+          </div>
+
+          <div class="admin-subsection">
+            <h3>Custom voyage events</h3>
+            <div class="admin-event-list" id="admin-event-list"></div>
+            <form class="admin-form event-form" id="event-form">
+              <label>Event name
+                <input id="event-name" type="text" maxlength="40" required />
+              </label>
+              <label>Event story
+                <input id="event-detail" type="text" maxlength="120" required />
+              </label>
+              <label>Extra coins
+                <input id="event-bonus" type="number" min="0" max="5000" step="1" value="0" required />
+              </label>
+              <button class="admin-primary" type="submit">Add event</button>
+            </form>
+          </div>
+
+          <div class="admin-subsection reset-section">
+            <div>
+              <h3>Reset progress</h3>
+              <p class="admin-copy">Reset coins, fleet, upgrades, voyage history, and claimed gifts.</p>
+            </div>
+            <button class="admin-danger" id="reset-game" type="button">Reset game</button>
+          </div>
+        </section>
+
+        <p class="admin-notice" id="admin-notice" role="status" aria-live="polite"></p>
+      </div>
+    </dialog>
+  </body>
+</html>
